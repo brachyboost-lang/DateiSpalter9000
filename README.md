@@ -50,3 +50,26 @@ davon unabhängig.
 Hinweis: Die Explorer-Spalte „Medium erstellt“ stammt aus den eingebetteten Metadaten und zeigt
 weiterhin den Aufnahmezeitpunkt des Originals – zum Sortieren „Erstelldatum“ oder
 „Änderungsdatum“ verwenden.
+
+## Arbeitsweise
+
+**KI-gestützt entwickelt** (Claude Code als Programmierassistenz), was die
+Commit-History ausweist.
+
+Das Werkzeug ist aus einem eigenen Problem entstanden: Mehrstündige
+Rennaufnahmen sind zu groß zum Weitergeben, und beim Aufteilen war mir
+zweierlei wichtig, das Standardwerkzeuge nicht liefern.
+
+Erstens **verlustfrei** – Stream-Copy statt Neukodierung, mit der
+Konsequenz, dass Schnitte auf Keyframes fallen und Teile geringfügig von
+der Wunschgröße abweichen. Zweitens die **chronologische Sortierung im
+Explorer**: Jeder Teil bekommt Erstell- und Änderungsdatum passend zu
+seiner Position in der Aufnahme, sonst liegen die Teile später in
+zufälliger Reihenfolge im Ordner.
+
+Der Nachmess-Durchlauf beim Aufteilen nach Größe kam aus der Praxis:
+Bildschirmaufnahmen schwanken stark in der Bitrate (Standbild-Phasen
+gegen Scroll-Phasen), die aus der Durchschnittsbitrate errechnete Dauer
+lag damit regelmäßig daneben. Die App misst deshalb nach und schneidet
+mit engerem Abschlag neu – bis zu drei Anläufe, danach sagt der Status
+offen, dass Teile über dem Limit liegen.
